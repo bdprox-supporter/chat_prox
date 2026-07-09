@@ -1,0 +1,33 @@
+name: chatprox
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  web_socket_channel: ^3.0.1
+  device_info_plus: ^10.1.0
+  flutter_secure_storage: ^9.0.0
+  path_provider: ^2.1.6
+  socket_io_client: ^3.1.2 # 👈 نسخه اصلاح‌شده و سازگار با فلاتر جدید
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo.png"
+  adaptive_icon_background: "#0A0A0A"
+  adaptive_icon_foreground: "assets/logo.png"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
