@@ -5,16 +5,26 @@ import 'ui/chat_screen.dart';
 import 'network/socket_manager.dart';
 
 void main() async {
-  // ۱. اطمینان از آماده‌سازی کامل بایندیگ‌های فلاتر قبل از اجرای کدهای ناهمگام
+  // ۱. اطمینان از آماده‌سازی کامل بایندیگ‌های فلاتر
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ۲. چک کردن وجود توکن امنیتی در حافظه برای قابلیت Auto-Login
+  String? token;
   const storage = FlutterSecureStorage();
-  String? token = await storage.read(key: 'auth_token');
 
-  // ۳. اگه توکن از قبل موجود بود، صوکت سرور هاگینگ فیس رو همین ابتدا استارت می‌زنیم
-  if (token != null && token.isNotEmpty) {
-    await SocketManager().initSocket();
+  // ۲. اجرای چک کردن توکن و صوکت درون یک بلوک امن که تحت هیچ شرایطی کرش نکند
+  try {
+    token = await storage.read(key: 'auth_token');
+    
+    if (token != null && token.isNotEmpty) {
+      // اگر صوکت به هر دلیلی (مثل نبود اینترنت) خطا داد، برنامه باز هم بالا بیاید
+      try {
+        await SocketManager().initSocket();
+      } catch (e) {
+        print("Socket failed to init in main, ignoring: $e");
+      }
+    }
+  } catch (globalError) {
+    print("Storage or global error in main: $globalError");
   }
 
   runApp(ChatProxApp(isLoggedIn: token != null && token.isNotEmpty));
@@ -31,16 +41,15 @@ class ChatProxApp extends StatelessWidget {
       title: 'PROX Messenger',
       debugShowCheckedModeBanner: false,
       
-      // 🎨 طراحی تم لاکچری، پیشرفته و فول‌دارک اختصاصی اکوسیستم PROX
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0A0A0A), // مشکی خالص و عمیق
+        scaffoldBackgroundColor: const Color(0xFF0A0A0A),
         colorScheme: const ColorScheme.dark(
           primary: Colors.blueAccent,
-          secondary: Color(0xFF00E5FF), // رنگ نئون کمکی
-          surface: Color(0xFF161616),
+          secondary: const Color(0xFF00E5FF),
+          surface: const Color(0xFF161616),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF121212),
+          backgroundColor: const Color(0xFF121212),
           elevation: 0,
           centerTitle: false,
         ),
@@ -51,7 +60,6 @@ class ChatProxApp extends StatelessWidget {
         ),
       ),
       
-      // هدایت هوشمند کاربر بر اساس وضعیت لاگین به صفحه مربوطه
       home: isLoggedIn ? const ChatScreen() : const TokenLoginScreen(),
     );
   }
