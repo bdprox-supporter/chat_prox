@@ -10,10 +10,10 @@ jobs:
     steps:
       - run: echo "🚀 Starting Cloud Build for PROX Ecosystem..."
       
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4 # ارتقا یافته به نسخه جدید
 
       - name: Setup Java JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4 # ارتقا یافته به نسخه جدید
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -33,7 +33,7 @@ jobs:
         run: flutter build apk --release
 
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4 # 👈 این همان خطی است که به نسخه ۴ ارتقا یافت تا مشکل حل شود
         with:
           name: PROX-Release-APK
           path: build/app/outputs/flutter-apk/app-release.apk
